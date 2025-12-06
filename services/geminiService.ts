@@ -1,11 +1,10 @@
-import { GoogleGenAI, Type, Modality } from "@google/genai";
+
+import { GoogleGenAI, Modality } from "@google/genai";
 import type { SoraPromptResult, ImageVariantOptions, SoraPromptOptions, VeoPromptResult, VeoPromptOptions } from '../types';
 
-if (!process.env.API_KEY) {
-  throw new Error("API_KEY environment variable not set");
-}
-
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const getGenAI = () => {
+  return new GoogleGenAI({ apiKey: process.env.API_KEY });
+};
 
 const fileToGenerativePart = (base64: string, mimeType: string) => {
   return {
@@ -17,6 +16,7 @@ const fileToGenerativePart = (base64: string, mimeType: string) => {
 };
 
 export const analyzeProductFromImage = async (imageBase64: string): Promise<string> => {
+    const ai = getGenAI();
     const imagePart = fileToGenerativePart(imageBase64, "image/jpeg");
     const prompt = `
 **TASK:** You are a marketing expert AI. Analyze the product in the provided image.
@@ -51,6 +51,7 @@ export const analyzeProductFromImage = async (imageBase64: string): Promise<stri
 };
 
 export const suggestCharacterDescription = async (imageBase64: string): Promise<string> => {
+    const ai = getGenAI();
     const imagePart = fileToGenerativePart(imageBase64, "image/jpeg");
     const prompt = `
 **CONTEXT:** You are an AI creative assistant specializing in marketing. Your task is to analyze a product image to determine its target audience and then create a precise character description for a commercial.
@@ -78,6 +79,7 @@ export const suggestCharacterDescription = async (imageBase64: string): Promise<
 };
 
 export const generateSoraPrompts = async (imageBase64: string, options: SoraPromptOptions, productInfo: string): Promise<SoraPromptResult> => {
+    const ai = getGenAI();
     const imagePart = fileToGenerativePart(imageBase64, "image/jpeg");
     const finalDuration = options.duration === 'custom' ? options.customDuration : options.duration;
 
@@ -192,6 +194,7 @@ You MUST provide the response as a JSON object with a single key "prompts" which
 };
 
 export const generateVeoPrompts = async (imageBase64: string, options: VeoPromptOptions, productInfo: string): Promise<VeoPromptResult> => {
+    const ai = getGenAI();
     const imagePart = fileToGenerativePart(imageBase64, "image/jpeg");
     
     // Config mappings
@@ -289,6 +292,7 @@ Return a JSON object with a key "prompts" containing an array of strings.
 };
 
 export const generateImageVariants = async (imageBase64: string, options: ImageVariantOptions): Promise<string[]> => {
+    const ai = getGenAI();
     const imagePart = fileToGenerativePart(imageBase64, "image/jpeg");
     
     let prompt = `Tạo ra 1 phiên bản ảnh marketing chuyên nghiệp, đẹp mắt và chính xác nhất từ hình ảnh được cung cấp, tuân thủ nghiêm ngặt các yêu cầu sau:`;

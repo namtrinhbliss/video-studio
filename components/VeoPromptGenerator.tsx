@@ -1,3 +1,4 @@
+
 import React, { useState, useCallback } from 'react';
 import { ImageUploader } from './ImageUploader';
 import { Button } from './Button';
@@ -75,7 +76,7 @@ const VeoPromptGenerator: React.FC<VeoPromptGeneratorProps> = ({ isLimitReached,
 
     } catch (err) {
       console.error(err);
-      setError('Không thể đọc hoặc phân tích hình ảnh.');
+      setError('Không thể đọc hoặc phân tích hình ảnh. Vui lòng kiểm tra lại API Key.');
     } finally {
       setIsProductInfoLoading(false); 
     }
@@ -96,7 +97,7 @@ const VeoPromptGenerator: React.FC<VeoPromptGeneratorProps> = ({ isLimitReached,
       setCopiedStates(new Array(result.prompts.length).fill(false));
     } catch (err) {
       console.error(err);
-      setError('Đã có lỗi xảy ra khi tạo câu lệnh Veo. Vui lòng thử lại.');
+      setError('Đã có lỗi xảy ra khi tạo câu lệnh Veo. Vui lòng kiểm tra lại API Key hoặc thử lại sau.');
     } finally {
       setIsLoading(false);
     }

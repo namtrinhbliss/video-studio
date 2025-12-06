@@ -1,3 +1,4 @@
+
 import React, { useState, useCallback } from 'react';
 import { ImageUploader } from './ImageUploader';
 import { Button } from './Button';
@@ -65,7 +66,7 @@ const ImageVariantGenerator: React.FC<ImageVariantGeneratorProps> = ({ isLimitRe
       }
     } catch (err) {
       console.error(err);
-      setError('Đã có lỗi xảy ra khi tạo ảnh biến thể. Vui lòng thử lại.');
+      setError('Đã có lỗi xảy ra khi tạo ảnh biến thể. Vui lòng kiểm tra lại API Key hoặc thử lại sau.');
     } finally {
       setIsLoading(false);
     }

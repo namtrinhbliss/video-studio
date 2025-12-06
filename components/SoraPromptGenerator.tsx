@@ -1,4 +1,5 @@
-import React, { useState, useCallback, useEffect } from 'react';
+
+import React, { useState, useCallback } from 'react';
 import { ImageUploader } from './ImageUploader';
 import { Button } from './Button';
 import { Icon } from './Icon';
@@ -111,7 +112,7 @@ const SoraPromptGenerator: React.FC<SoraPromptGeneratorProps> = ({ isLimitReache
 
     } catch (err) {
       console.error(err);
-      setError('Không thể đọc hoặc phân tích hình ảnh.');
+      setError('Không thể đọc hoặc phân tích hình ảnh. Vui lòng kiểm tra lại API Key.');
     } finally {
       setIsProductInfoLoading(false); 
     }
@@ -139,7 +140,7 @@ const SoraPromptGenerator: React.FC<SoraPromptGeneratorProps> = ({ isLimitReache
       setCopiedStates(new Array(filteredPrompts.length).fill(false));
     } catch (err) {
       console.error(err);
-      setError('Đã có lỗi xảy ra khi tạo câu lệnh Sora. Vui lòng thử lại.');
+      setError('Đã có lỗi xảy ra khi tạo câu lệnh Sora. Vui lòng kiểm tra lại API Key hoặc thử lại sau.');
     } finally {
       setIsLoading(false);
     }
