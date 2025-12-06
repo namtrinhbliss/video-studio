@@ -1,0 +1,5 @@
+{
+  "name": "Sưu tầm 2: PROMPT FOR SORA + VEO - V1",
+  "description": "This app automatically analyzes uploaded photos and generates either image variations or Sora AI video prompts.",
+  "requestFramePermissions": []
+}
